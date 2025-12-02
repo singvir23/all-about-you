@@ -1,4 +1,4 @@
-# Adaptive Narrative
+# All About You
 
 An experimental digital literature project where stories are generated based on how readers make a choice. This application demonstrates that decision-making patterns reveal character—and that character shapes narrative.
 

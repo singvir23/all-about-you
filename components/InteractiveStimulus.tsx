@@ -225,7 +225,7 @@ export default function InteractiveStimulus({ onComplete }: InteractiveStimulusP
           <div className="border-l-4 border-cyan-500 pl-6 text-left mb-12">
             <p className="text-xs text-cyan-400 font-mono tracking-widest mb-2">SYSTEM INITIALIZATION</p>
             <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-cyan-400 break-words">
-              CROSSROADS_PROTOCOL
+              ALL ABOUT YOU
             </h1>
           </div>
 
