@@ -204,8 +204,9 @@ export default function InteractiveStimulus({ onComplete }: InteractiveStimulusP
         averageSpeed: Math.round(avgSpeed),
         hesitations: hesitationsRef.current,
         positions: [...mousePositionsRef.current], // Copy the positions array
-        viewportWidth: finalRect?.width ?? window.innerWidth,
-        viewportHeight: finalRect?.height ?? window.innerHeight
+        // Use integer dimensions to avoid fractional lengths causing array errors in heatmap
+        viewportWidth: Math.round(finalRect?.width ?? window.innerWidth),
+        viewportHeight: Math.round(finalRect?.height ?? window.innerHeight)
       },
       totalTime,
       decisionStyle,

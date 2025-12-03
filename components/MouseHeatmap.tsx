@@ -28,6 +28,9 @@ export default function MouseHeatmap({
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
+    const canvasWidth = Math.max(1, Math.round(width));
+    const canvasHeight = Math.max(1, Math.round(height));
+
     const canvas = canvasRef.current;
     if (!canvas || positions.length === 0) return;
 
@@ -35,13 +38,13 @@ export default function MouseHeatmap({
     if (!ctx) return;
 
     // Clear canvas
-    ctx.clearRect(0, 0, width, height);
+    ctx.clearRect(0, 0, canvasWidth, canvasHeight);
 
     // NO SCALING - use actual viewport coordinates
     // Create a density map
-    const densityMap: number[][] = Array(height)
+    const densityMap: number[][] = Array(canvasHeight)
       .fill(0)
-      .map(() => Array(width).fill(0));
+      .map(() => Array(canvasWidth).fill(0));
 
     // Calculate density for each position using ACTUAL coordinates
     positions.forEach(pos => {
@@ -56,7 +59,7 @@ export default function MouseHeatmap({
             const px = x + dx;
             const py = y + dy;
 
-            if (px >= 0 && px < width && py >= 0 && py < height) {
+            if (px >= 0 && px < canvasWidth && py >= 0 && py < canvasHeight) {
               // Gaussian-like falloff
               const intensity = Math.exp(-(distance * distance) / (2 * (radius / 3) * (radius / 3)));
               densityMap[py][px] += intensity;
@@ -82,12 +85,12 @@ export default function MouseHeatmap({
     });
 
     // Create image data
-    const imageData = ctx.createImageData(width, height);
+    const imageData = ctx.createImageData(canvasWidth, canvasHeight);
 
-    for (let y = 0; y < height; y++) {
-      for (let x = 0; x < width; x++) {
+    for (let y = 0; y < canvasHeight; y++) {
+      for (let x = 0; x < canvasWidth; x++) {
         const density = densityMap[y][x] / (maxDensity || 1);
-        const i = (y * width + x) * 4;
+        const i = (y * canvasWidth + x) * 4;
 
         if (density > 0) {
           // Color gradient: blue -> cyan -> green -> yellow -> red
@@ -169,7 +172,7 @@ export default function MouseHeatmap({
 
   return (
     <div className="space-y-3">
-      <div className="relative bg-black rounded-lg border border-cyan-500/30 overflow-hidden" style={{ width: `${width}px`, height: `${height}px` }}>
+      <div className="relative bg-black rounded-lg border border-cyan-500/30 overflow-hidden" style={{ width: `${Math.round(width)}px`, height: `${Math.round(height)}px` }}>
         {/* Screenshot/reconstruction of the original page as background */}
         {showOverlay && (
           <div className="absolute inset-0 pointer-events-none opacity-40">
@@ -229,10 +232,10 @@ export default function MouseHeatmap({
         {/* Heatmap canvas - using EXACT viewport coordinates */}
         <canvas
           ref={canvasRef}
-          width={width}
-          height={height}
+          width={Math.round(width)}
+          height={Math.round(height)}
           className="absolute top-0 left-0 rounded-lg"
-          style={{ display: 'block', imageRendering: 'auto', zIndex: 10, width: `${width}px`, height: `${height}px` }}
+          style={{ display: 'block', imageRendering: 'auto', zIndex: 10, width: `${Math.round(width)}px`, height: `${Math.round(height)}px` }}
         />
       </div>
 
